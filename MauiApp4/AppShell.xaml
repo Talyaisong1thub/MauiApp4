@@ -7,6 +7,31 @@
     Shell.FlyoutBehavior="Flyout"
     Title="MauiApp4">
 
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <!--IsAdmin Option-->
+            <Button
+                Margin="0,5,5,5"
+                BackgroundColor="Wheat"
+                FontSize="24"
+                FontFamily="MaterialSymbols1"
+                TextColor="Black"
+                Text="&#xf02e;"
+                HorizontalOptions="Start"
+                IsVisible="{Binding IsAdmin}"/>
+
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding LogoutCommand}"
+                FontSize="24"
+                FontFamily="MaterialSymbols1"
+                TextColor="Black"
+                Text="&#xe9ba;"
+                HorizontalOptions="Start"/>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"

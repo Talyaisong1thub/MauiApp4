@@ -1,7 +1,19 @@
-﻿namespace MauiApp4
+﻿using MauiApp4.Models;
+
+namespace MauiApp4
 {
     public partial class App : Application
     {
+
+
+        public AppUser? CurrentUser { get; set; } = null;
+
+        public bool DebugMode { get; set; } = true; // Set to true for debugging purposes, false for production
+
+
+
+
+
         public App()
         {
             InitializeComponent();
