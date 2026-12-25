@@ -9,32 +9,29 @@
 
     <Shell.TitleView>
         <HorizontalStackLayout>
-            <!--IsAdmin Option-->
             <Button
-                Margin="0,5,5,5"
-                BackgroundColor="Wheat"
-                FontSize="24"
-                FontFamily="MaterialSymbols1"
-                TextColor="Black"
-                Text="&#xf02e;"
-                HorizontalOptions="Start"
-                IsVisible="{Binding IsAdmin}"/>
-
+    Margin="5"
+    BackgroundColor="Wheat"
+    Command="{Binding LogoutCommand}"
+    FontSize="24"
+    FontFamily="MaterialSymbols1"
+    TextColor="Black"
+    Text="{Binding HomeIcon}"
+    HorizontalOptions="Start"/>
+                <!--IsAdmin Option-->
             <Button
-                Margin="5"
-                BackgroundColor="Wheat"
-                Command="{Binding LogoutCommand}"
-                FontSize="24"
-                FontFamily="MaterialSymbols1"
-                TextColor="Black"
-                Text="&#xe9ba;"
-                HorizontalOptions="Start"/>
+    BackgroundColor="Wheat"
+    FontSize="24"
+    FontFamily="MaterialSymbols1"
+    TextColor="Black"
+    Text="&#xf02e;"
+    HorizontalOptions="Start"
+    IsVisible="{Binding IsAdmin}"/>
         </HorizontalStackLayout>
     </Shell.TitleView>
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+        <ShellContent
+    Title="Home"
+    ContentTemplate="{DataTemplate local:UsersListPage}"
+    Route="UsersListPage" />
 </Shell>
