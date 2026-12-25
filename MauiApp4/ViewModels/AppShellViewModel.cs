@@ -11,13 +11,13 @@ using System.Windows.Input;
 
 namespace MauiApp4.ViewModels
 {
-    public class AppShellViewModel : BaseViewModel
+    public class AppShellViewModel : ObservableObject
     {
 
-        [ObservablePropery] private string _homeIcon;
-        [ObservablePropery] private string _accountIcon;
-        [ObservablePropery] private string _adminIcon;
-        [ObservablePropery] private string _exitIcon;
+        [ObservableProperty] private string _homeIcon;
+        [ObservableProperty] private string _accountIcon;
+        [ObservableProperty] private string _adminIcon;
+        [ObservableProperty] private string _exitIcon;
 
 
         public bool IsAdmin { get => (App.Current as App)?.CurrentUser?.IsAdmin ?? false; }
@@ -38,11 +38,11 @@ namespace MauiApp4.ViewModels
 
             LogoutCommand = new Command(Logout);
             NavigateToAccountPageCommand =
-                new Command(async () => { await Shell.Current.GoToAsync("AccountPage") });
+                new Command(async () => { await Shell.Current.GoToAsync("AccountPage"); });
             NavigateToAccountPageCommand =
-                new Command(async () => { await Shell.Current.GoToAsync("AdminPage") });
+                new Command(async () => { await Shell.Current.GoToAsync("AdminPage"); });
             NavigateToAccountPageCommand =
-                new Command(async () => { await Shell.Current.GoToAsync("MainPage") });
+                new Command(async () => { await Shell.Current.GoToAsync("MainPage"); });
         }
         private async void Logout(object obj)
         {
@@ -51,3 +51,4 @@ namespace MauiApp4.ViewModels
             Application.Current.Windows[0].Page = new NavigationPage(new SignInPage());
         }
     }
+}

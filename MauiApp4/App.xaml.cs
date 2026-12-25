@@ -5,7 +5,7 @@ namespace MauiApp4
 {
     public partial class App : Application
     {
-        public User? CurrentUser { get; set; } = null;
+        public AppUser? CurrentUser { get; set; } = null;
         public App()
         {
             InitializeComponent();
@@ -16,3 +16,4 @@ namespace MauiApp4
             return new Window(navPage);
         }
     }
+}
